@@ -9,17 +9,26 @@ export const paths = {
     getHref: () => '/#stack',
   },
   experience: {
-    getHref: () => '/#experience',
+    getHref: () => '/#timeline',
+  },
+  timeline: {
+    getHref: () => '/#timeline',
   },
   skills: {
-    getHref: () => '/#skills',
+    getHref: () => '/#architecture',
+  },
+  architecture: {
+    getHref: () => '/#architecture',
   },
   contact: {
-    getHref: () => '/#contact',
+    getHref: () => '/#connect',
+  },
+  connect: {
+    getHref: () => '/#connect',
   },
   social: {
     github: 'https://github.com/l3-h6',
-    linkedin: 'https://linkedin.com/in/pratikneupane',
+    linkedin: 'https://www.linkedin.com/in/lordhendrix40',
     email: 'pratikneupane@proton.me',
   },
 } as const;

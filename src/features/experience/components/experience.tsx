@@ -4,7 +4,8 @@ export const Experience = (props: SectionProps) => {
   const { isDarkMode } = props;
 
   return (
-    <section id="timeline" className="space-y-6">
+    <section id="timeline" className="space-y-6 scroll-mt-20 relative">
+      <div id="experience" className="absolute -top-20" aria-hidden="true" />
       {/* Header */}
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 pb-3 ${

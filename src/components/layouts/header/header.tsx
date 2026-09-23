@@ -10,6 +10,23 @@ export const Header = (props: HeaderProps) => {
   const [showTerminal, setShowTerminal] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const hashIndex = href.indexOf('#');
+    if (hashIndex !== -1) {
+      const hash = href.slice(hashIndex);
+      const targetElement = document.querySelector(hash);
+      if (targetElement) {
+        e.preventDefault();
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        targetElement.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+        window.history.pushState(null, '', href);
+      }
+    }
+  };
+
   return (
     <>
       <header
@@ -25,6 +42,7 @@ export const Header = (props: HeaderProps) => {
             <a
               className="font-mono text-sm tracking-widest uppercase font-bold flex items-center gap-2"
               href="#hero"
+              onClick={(e) => handleNavClick(e, '#hero')}
             >
               <span
                 className={`w-2.5 h-2.5 inline-block ${
@@ -58,6 +76,7 @@ export const Header = (props: HeaderProps) => {
                   : 'text-neutral-500 hover:text-accent-cobalt'
               }`}
               href={paths.telemetry.getHref()}
+              onClick={(e) => handleNavClick(e, paths.telemetry.getHref())}
             >
               Telemetry
             </a>
@@ -68,6 +87,7 @@ export const Header = (props: HeaderProps) => {
                   : 'text-neutral-500 hover:text-accent-cobalt'
               }`}
               href={paths.stack.getHref()}
+              onClick={(e) => handleNavClick(e, paths.stack.getHref())}
             >
               Stack
             </a>
@@ -78,6 +98,7 @@ export const Header = (props: HeaderProps) => {
                   : 'text-neutral-500 hover:text-accent-cobalt'
               }`}
               href={paths.experience.getHref()}
+              onClick={(e) => handleNavClick(e, paths.experience.getHref())}
             >
               Timeline
             </a>
@@ -88,6 +109,7 @@ export const Header = (props: HeaderProps) => {
                   : 'text-neutral-500 hover:text-accent-cobalt'
               }`}
               href={paths.skills.getHref()}
+              onClick={(e) => handleNavClick(e, paths.skills.getHref())}
             >
               Architecture
             </a>
@@ -136,6 +158,7 @@ export const Header = (props: HeaderProps) => {
                   : 'border-stroke-black bg-accent-cobalt text-white'
               }`}
               href={paths.contact.getHref()}
+              onClick={(e) => handleNavClick(e, paths.contact.getHref())}
             >
               <Circle className="w-2.5 h-2.5 fill-current animate-pulse text-blue-300" />
               ESTABLISH_UPLINK
@@ -232,7 +255,10 @@ export const Header = (props: HeaderProps) => {
             <li>
               <a
                 href={paths.telemetry.getHref()}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  handleNavClick(e, paths.telemetry.getHref());
+                  setMobileMenuOpen(false);
+                }}
                 className={`block uppercase tracking-wider font-semibold ${
                   isDarkMode ? 'hover:text-dark-primary' : 'hover:text-accent-cobalt'
                 }`}
@@ -243,7 +269,10 @@ export const Header = (props: HeaderProps) => {
             <li>
               <a
                 href={paths.stack.getHref()}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  handleNavClick(e, paths.stack.getHref());
+                  setMobileMenuOpen(false);
+                }}
                 className={`block uppercase tracking-wider font-semibold ${
                   isDarkMode ? 'hover:text-dark-primary' : 'hover:text-accent-cobalt'
                 }`}
@@ -254,7 +283,10 @@ export const Header = (props: HeaderProps) => {
             <li>
               <a
                 href={paths.experience.getHref()}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  handleNavClick(e, paths.experience.getHref());
+                  setMobileMenuOpen(false);
+                }}
                 className={`block uppercase tracking-wider font-semibold ${
                   isDarkMode ? 'hover:text-dark-primary' : 'hover:text-accent-cobalt'
                 }`}
@@ -265,7 +297,10 @@ export const Header = (props: HeaderProps) => {
             <li>
               <a
                 href={paths.skills.getHref()}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  handleNavClick(e, paths.skills.getHref());
+                  setMobileMenuOpen(false);
+                }}
                 className={`block uppercase tracking-wider font-semibold ${
                   isDarkMode ? 'hover:text-dark-primary' : 'hover:text-accent-cobalt'
                 }`}
@@ -280,7 +315,10 @@ export const Header = (props: HeaderProps) => {
             >
               <a
                 href={paths.contact.getHref()}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  handleNavClick(e, paths.contact.getHref());
+                  setMobileMenuOpen(false);
+                }}
                 className={`inline-flex items-center gap-2 px-4 py-2 border-2 font-mono text-xs uppercase tracking-wider font-bold ${
                   isDarkMode
                     ? 'border-dark-primary-container bg-dark-primary-container text-dark-on-primary-container'

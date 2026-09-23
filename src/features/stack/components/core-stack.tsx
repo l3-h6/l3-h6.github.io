@@ -27,7 +27,7 @@ export const CoreStack = (props: SectionProps) => {
   return (
     <section
       id="stack"
-      className={`border-2 p-6 neo-shadow-black space-y-4 ${
+      className={`border-2 p-6 neo-shadow-black space-y-4 scroll-mt-20 ${
         isDarkMode
           ? 'bg-dark-surface border-dark-outline-variant'
           : 'bg-white border-stroke-black'

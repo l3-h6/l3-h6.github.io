@@ -34,7 +34,7 @@ export const Telemetry = (props: SectionProps) => {
   const { isDarkMode } = props;
 
   return (
-    <section id="telemetry" className="space-y-4">
+    <section id="telemetry" className="space-y-4 scroll-mt-20">
       <div
         className={`flex items-center justify-between border-b-2 pb-2 ${
           isDarkMode ? 'border-dark-outline-variant' : 'border-stroke-black'

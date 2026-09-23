@@ -2,13 +2,14 @@ export const siteConfig = {
   name: 'Pratik Neupane',
   title: 'Pratik Neupane | Senior Backend & Systems Engineer',
   description:
-    'Senior Backend & Systems Engineer with 5+ years of production experience architecting distributed platforms, Agentic AI pipelines, deterministic state machines, and high-concurrency cloud systems.',
+    '5+ years building backend and distributed systems with Node.js, NestJS, PostgreSQL, Python, Kubernetes, Linux, and AWS.',
   url: 'https://pratikneupane.dev',
-  ogImage: '/og-image.png',
+  ogImage: 'https://pratikneupane.dev/images/pratik.jpeg',
+  profileImage: 'https://pratikneupane.dev/images/pratik.jpeg',
   author: 'Pratik Neupane',
   links: {
     github: 'https://github.com/l3-h6',
-    linkedin: 'https://linkedin.com/in/pratikneupane',
+    linkedin: 'https://www.linkedin.com/in/lordhendrix40',
     email: 'pratikneupane@proton.me',
   },
   keywords: [

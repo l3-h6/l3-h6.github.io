@@ -11,7 +11,7 @@ export const Hero = (props: HeroProps) => {
   return (
     <section
       id="hero"
-      className={`border-2 p-6 sm:p-10 code-grid-bg relative neo-shadow-black transition-colors ${
+      className={`border-2 p-6 sm:p-10 code-grid-bg relative neo-shadow-black transition-colors scroll-mt-20 ${
         isDarkMode
           ? 'bg-dark-surface border-dark-outline-variant text-dark-on-surface'
           : 'bg-white border-stroke-black text-on-surface'

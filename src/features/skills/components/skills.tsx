@@ -149,7 +149,8 @@ export const Skills = (props: SectionProps) => {
   const { isDarkMode } = props;
 
   return (
-    <section id="architecture" className="space-y-6">
+    <section id="architecture" className="space-y-6 scroll-mt-20 relative">
+      <div id="skills" className="absolute -top-20" aria-hidden="true" />
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 pb-3 ${isDarkMode ? 'border-dark-outline-variant' : 'border-stroke-black'
           }`}

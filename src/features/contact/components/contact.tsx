@@ -24,12 +24,13 @@ export const Contact = (props: SectionProps) => {
       {/* CONNECT / CALL TO ACTION */}
       <section
         id="connect"
-        className={`border-2 p-8 sm:p-12 text-center neo-shadow-black space-y-6 ${
+        className={`border-2 p-8 sm:p-12 text-center neo-shadow-black space-y-6 scroll-mt-20 relative ${
           isDarkMode
             ? 'bg-dark-surface border-dark-on-surface'
             : 'bg-white border-stroke-black'
         }`}
       >
+        <div id="contact" className="absolute -top-20" aria-hidden="true" />
         <div className="max-w-2xl mx-auto space-y-3">
           <span
             className={`font-mono text-xs uppercase tracking-widest font-bold ${
