@@ -2,7 +2,6 @@ import thumbnailPrithak from "../../../assets/thumbnails/prithak.webp";
 import thumbnailNagarik from "../../../assets/thumbnails/nagarik.webp";
 import thumbnailHajurbuwa from "../../../assets/thumbnails/hajurbuwa.webp";
 import thumbnailDgsMedia from "../../../assets/thumbnails/dgs-media.webp";
-import thumbnailAudioBee from "../../../assets/thumbnails/audiobee.webp";
 
 import type { ProjectPreview } from "../../types";
 
@@ -31,5 +30,4 @@ export default [
     thumbnail: thumbnailDgsMedia,
     description: "सफ्टवेयर इन्जिनियर · २०२० – २०२२",
   },
-  { title: "अडियोबी", slug: "audiobee", thumbnail: thumbnailAudioBee, description: "सफ्टवेयर इन्जिनियर इन्टर्न · २०२०" },
 ] as const satisfies ProjectPreview[];

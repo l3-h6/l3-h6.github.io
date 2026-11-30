@@ -6,6 +6,7 @@ import { sceneWeights, sceneWeightsInOut } from "../../../animations/scenes";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { face } from "./face";
 import { leftDesktop as avatarLeftDesktop } from "./left-desktop";
+import { applyOutfit } from "./outfit";
 import matcapVertexShader from "../../shaders/avatar-matcap/vertex.glsl";
 import matcapFragmentShader from "../../shaders/avatar-matcap/fragment.glsl";
 import headVertexShader from "../../shaders/avatar-head/vertex.glsl";
@@ -14,7 +15,7 @@ import gsap from "gsap";
 import { aboutProgress } from "../../../animations/transitions/about";
 //import { avatarHologram } from "./hologram";
 
-import type { Material, Bone, Texture } from "three";
+import type { Material, Bone, Texture, SkinnedMesh } from "three";
 
 let mesh: Mesh | null = null;
 let rightHandBone: Bone | null = null;
@@ -64,6 +65,7 @@ const getMaterial = (name: string): Material | null => {
     transparent: true,
     uniforms: {
       uMatcap: { value: tex },
+      uMatcapWhite: { value: resources.items["matcap-white"] },
       ...uniforms,
     },
   });
@@ -108,6 +110,7 @@ const setupMesh = () => {
 
       const hasMatcap = assignMatcap(child);
       if (hasMatcap) {
+        applyOutfit(child as SkinnedMesh);
         child.onBeforeRender = () => {
           child.material.uniforms.uMatcap.value = child.userData.matcap;
         };

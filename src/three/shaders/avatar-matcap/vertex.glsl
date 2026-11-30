@@ -1,12 +1,17 @@
 #include <skinning_pars_vertex>
 #include ../includes/avatar-progress/vertex.glsl;
 
+attribute vec4 aTint;
+attribute float aInflate;
+
 varying vec3 vNormal;
+varying vec4 vTint;
 varying vec3 vViewPosition;
 
 void main() {
     #include <skinbase_vertex>
     #include <begin_vertex>
+    transformed += normal * aInflate;
     #include <skinning_vertex>
 
     #include <project_vertex>
@@ -22,6 +27,7 @@ void main() {
     vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
     vViewPosition = viewPosition.xyz;
     vNormal = skinnedNormal.xyz;
+    vTint = aTint;
 
     vModelProgress = getModelProgress(transformed);
 }
