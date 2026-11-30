@@ -3,9 +3,12 @@
 
 attribute vec4 aTint;
 attribute float aInflate;
+attribute float aOpen;
 
 varying vec3 vNormal;
 varying vec4 vTint;
+varying float vOpen;
+varying vec3 vBindPosition;
 varying vec3 vViewPosition;
 
 void main() {
@@ -28,6 +31,8 @@ void main() {
     vViewPosition = viewPosition.xyz;
     vNormal = skinnedNormal.xyz;
     vTint = aTint;
+    vOpen = aOpen;
+    vBindPosition = position;
 
     vModelProgress = getModelProgress(transformed);
 }
