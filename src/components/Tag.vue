@@ -28,8 +28,8 @@ const classes = computed(() => ["tag", `tag-variant-${props.variant}`]);
 
   &-variant {
     &-three {
-      background-color: #ed9c55;
-      color: #492708;
+      background-color: #99f6e4;
+      color: #134e4a;
     }
 
     &-react {

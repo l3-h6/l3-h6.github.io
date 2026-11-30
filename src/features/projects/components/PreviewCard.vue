@@ -145,8 +145,8 @@ onUnmounted(() => {
 
   &-notch {
     position: absolute;
-    color: var(--color-beige-400);
-    --icon-color: var(--color-beige-400);
+    color: var(--color-slate-400);
+    --icon-color: var(--color-slate-400);
     transform: scale(-1) rotate(90deg);
     height: var(--radius-lg);
 
@@ -165,7 +165,7 @@ onUnmounted(() => {
     position: absolute;
     bottom: -1px;
     right: -1px;
-    background-color: var(--color-beige-400);
+    background-color: var(--color-slate-400);
     padding-left: 6px;
     padding-top: 6px;
     border-radius: 32px 0 0 0;
@@ -195,7 +195,7 @@ onUnmounted(() => {
     &-wrapper {
       border-radius: var(--radius-lg);
       overflow: hidden;
-      background-color: var(--color-beige-500);
+      background-color: var(--color-slate-500);
     }
   }
 

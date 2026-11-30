@@ -78,7 +78,7 @@ watchEffect((onInvalidate) => {
   &-swipe-up {
     width: calc(var(--icon-size-md) + 4px);
     --stroke-width: var(--stroke-md);
-    fill: var(--color-beige-400);
+    fill: var(--color-slate-400);
 
     //animation up and down ease-in-out
     animation: swipeUp 1s infinite;

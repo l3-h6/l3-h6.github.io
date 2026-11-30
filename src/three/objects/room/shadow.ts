@@ -6,7 +6,7 @@ import { Color } from "three";
 
 import type { Object3D } from "three";
 
-const backgroundColor = colors.beigeLight.clone().convertLinearToSRGB();
+const backgroundColor = colors.slateLight.clone().convertLinearToSRGB();
 const shadowColor = new Color("rgb(215, 194, 169)");
 
 const init = () => {

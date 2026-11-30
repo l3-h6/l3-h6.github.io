@@ -124,7 +124,7 @@ onMounted(() => {
     position: relative;
     display: flex;
     padding: 3px;
-    background-color: var(--color-beige-500);
+    background-color: var(--color-slate-500);
     border-radius: 100px;
     color: var(--color-text-400);
     transition:
@@ -143,7 +143,7 @@ onMounted(() => {
     left: 3px;
     height: calc(100% - 6px);
     width: 128px;
-    background: var(--color-orange-400);
+    background: var(--color-teal-400);
     border-radius: 100px;
     transition:
       transform 0.3s var(--ease-smooth),
