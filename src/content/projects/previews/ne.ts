@@ -1,6 +1,5 @@
 import thumbnailPrithak from "../../../assets/thumbnails/prithak.webp";
 import thumbnailNagarik from "../../../assets/thumbnails/nagarik.webp";
-import thumbnailHajurbuwa from "../../../assets/thumbnails/hajurbuwa.webp";
 import thumbnailDgsMedia from "../../../assets/thumbnails/dgs-media.webp";
 
 import type { ProjectPreview } from "../../types";
@@ -17,12 +16,6 @@ export default [
     slug: "nagarik",
     thumbnail: thumbnailNagarik,
     description: "सफ्टवेयर इन्जिनियर · २०२३ – २०२४",
-  },
-  {
-    title: "हजुरबुवा.कम",
-    slug: "hajurbuwa",
-    thumbnail: thumbnailHajurbuwa,
-    description: "सफ्टवेयर इन्जिनियर (करार) · २०२३",
   },
   {
     title: "डीजीएस मिडिया",
