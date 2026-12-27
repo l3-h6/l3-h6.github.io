@@ -37,6 +37,28 @@ const projectPages = (): Plugin => ({
       );
     }
 
+    // Home page only: the articles aren't shown on project pages
+    const { module: content } = await runnerImport<{
+      writing: { title: string; description: string; date: string; url: string; mediumUrl?: string }[];
+    }>("./src/content/writing.ts");
+    const articles = {
+      "@context": "https://schema.org",
+      "@graph": content.writing.map((item) => ({
+        "@type": "Article",
+        headline: item.title,
+        description: item.description,
+        url: item.url,
+        datePublished: item.date,
+        author: { "@type": "Person", "@id": `${SITE}/#person`, name: "Pratik Neupane", url: `${SITE}/` },
+        ...(item.mediumUrl && { sameAs: item.mediumUrl }),
+      })),
+    };
+    const jsonLd = JSON.stringify(articles).replace(/</g, "\\u003c");
+    writeFileSync(
+      "dist/index.html",
+      html.replace("</head>", () => `<script type="application/ld+json">${jsonLd}</script>\n  </head>`),
+    );
+
     writeFileSync(
       "dist/sitemap.xml",
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

@@ -2,7 +2,10 @@
   "about": "About",
   "about-intro": "Senior Software Engineer with 5+ years of experience building backend and distributed systems.<br />Architects event-driven order and fulfilment platforms, HIPAA-compliant healthcare systems and agentic AI workflows with Node.js, TypeScript, Temporal, PostgreSQL and Kubernetes.",
   "about-tagline": "Builds reliable distributed systems and production-ready AI agents.",
+  "articles": "Articles",
   "back-to-home": "Back to home",
+  "blog": "Blog",
+  "case-study": "Case study",
   "contact": "Contact",
   "country": "Nepal",
   "description": "Description",
@@ -18,11 +21,13 @@
   "location": "Location",
   "next-project": "Next experience",
   "projects": "Experience",
+  "read-on-medium": "Read on Medium",
   "selected": "Work",
   "services": "Skills",
   "source-code": "Source Code",
   "start-a-new-project": "Start a new project",
   "switch-to-project": "Go to {project}",
   "version": "Version",
-  "view-project": "View experience"
+  "view-project": "View experience",
+  "writing": "Writing"
 }

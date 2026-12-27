@@ -17,7 +17,8 @@ const wrapperRef = ref<HTMLDivElement | null>(null);
 const imageRef = ref<HTMLImageElement | null>(null);
 
 const props = defineProps<{
-  preview?: ProjectPreview;
+  preview?: Omit<ProjectPreview, "slug"> & { slug?: string };
+  href?: string;
 }>();
 
 onMounted(async () => {
@@ -48,9 +49,10 @@ onUnmounted(() => {
 <template>
   <Link
     class="preview-card children-unclickable"
-    :to="`/project/${props.preview.slug}`"
+    :to="props.href ?? `/project/${props.preview.slug}`"
+    :external="!!props.href"
     :aria-label="t('switch-to-project', { project: props.preview.title })"
-    data-cursor="arrow"
+    :data-cursor="props.href ? 'arrow-external' : 'arrow'"
     data-sound="click"
     data-hoversound="hover"
     v-if="props.preview"

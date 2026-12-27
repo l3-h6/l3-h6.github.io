@@ -2,7 +2,10 @@
   "about": "मेरो बारेमा",
   "about-intro": "ब्याकएन्ड र डिस्ट्रिब्युटेड सिस्टममा ५+ वर्षको अनुभव भएका सिनियर सफ्टवेयर इन्जिनियर।<br />Node.js, TypeScript, Temporal, PostgreSQL र Kubernetes प्रयोग गरी इभेन्ट-ड्रिभन अर्डर तथा फुलफिलमेन्ट प्लेटफर्म, HIPAA-अनुरूप स्वास्थ्य प्रणाली र एजेन्टिक AI वर्कफ्लो डिजाइन गर्छन्।",
   "about-tagline": "भरपर्दो डिस्ट्रिब्युटेड सिस्टम र प्रोडक्सनका लागि तयार AI एजेन्टहरू बनाउँछन्।",
+  "articles": "लेखहरू",
   "back-to-home": "गृहपृष्ठमा फर्कनुहोस्",
+  "blog": "ब्लग",
+  "case-study": "केस स्टडी",
   "contact": "सम्पर्क",
   "country": "नेपाल",
   "description": "विवरण",
@@ -18,11 +21,13 @@
   "location": "स्थान",
   "next-project": "अर्को अनुभव",
   "projects": "अनुभव",
+  "read-on-medium": "Medium मा पढ्नुहोस्",
   "selected": "कार्य",
   "services": "सीपहरू",
   "source-code": "स्रोत कोड",
   "start-a-new-project": "नयाँ प्रोजेक्ट सुरु गर्नुहोस्",
   "switch-to-project": "{project} मा जानुहोस्",
   "version": "संस्करण",
-  "view-project": "अनुभव हेर्नुहोस्"
+  "view-project": "अनुभव हेर्नुहोस्",
+  "writing": "लेखन"
 }

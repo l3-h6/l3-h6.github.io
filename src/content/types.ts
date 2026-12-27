@@ -27,3 +27,13 @@ export interface ProjectPreview {
   thumbnail: string;
   description: string;
 }
+
+export interface WritingContent {
+  type: "case-study" | "blog";
+  title: string;
+  description: string;
+  date: string;
+  url: string;
+  mediumUrl?: string;
+  thumbnail: string;
+}
