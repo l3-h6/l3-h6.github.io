@@ -2,19 +2,17 @@
 #include ../includes/avatar-progress/vertex.glsl;
 
 attribute vec4 aTint;
-attribute float aInflate;
-attribute float aOpen;
+attribute float aJersey;
 
 varying vec3 vNormal;
 varying vec4 vTint;
-varying float vOpen;
+varying float vJersey;
 varying vec3 vBindPosition;
 varying vec3 vViewPosition;
 
 void main() {
     #include <skinbase_vertex>
     #include <begin_vertex>
-    transformed += normal * aInflate;
     #include <skinning_vertex>
 
     #include <project_vertex>
@@ -31,7 +29,7 @@ void main() {
     vViewPosition = viewPosition.xyz;
     vNormal = skinnedNormal.xyz;
     vTint = aTint;
-    vOpen = aOpen;
+    vJersey = aJersey;
     vBindPosition = position;
 
     vModelProgress = getModelProgress(transformed);
