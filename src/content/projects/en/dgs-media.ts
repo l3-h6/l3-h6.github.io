@@ -5,6 +5,8 @@ export default {
   theme: "dark",
   tags: ["node", "react", "next", "aws"],
   description: "Software Engineer · Aug 2020 – Aug 2022",
+  seoDescription:
+    "Pratik Neupane built and maintained 7 client web apps at DGS Media with Node.js, React, Next.js and TypeScript, deployed on AWS and DigitalOcean.",
   components: [
     {
       type: "list",

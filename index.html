@@ -21,7 +21,7 @@
     <title>Pratik Neupane - Senior Software Engineer</title>
     <meta
       name="description"
-      content="Senior Software Engineer building event-driven backend systems, durable workflows and production-ready AI agents with Node.js, TypeScript, Temporal, PostgreSQL and Kubernetes."
+      content="Senior Software Engineer building event-driven backends, durable workflows and production-ready AI agents with Node.js, TypeScript, Temporal and PostgreSQL."
     />
     <meta name="author" content="Pratik Neupane" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -35,8 +35,21 @@
         "@id": "https://pratikneupane.dev/#person",
         "name": "Pratik Neupane",
         "url": "https://pratikneupane.dev/",
-        "image": "https://pratikneupane.dev/meta/og-image.jpg",
+        "image": "https://pratikneupane.dev/meta/og-image.jpg?v=2",
         "jobTitle": "Senior Software Engineer",
+        "description": "Senior Software Engineer building event-driven backends, durable workflows and production-ready AI agents with Node.js, TypeScript, Temporal and PostgreSQL.",
+        "worksFor": { "@type": "Organization", "name": "Prithak Creation", "url": "https://prithakcreation.com" },
+        "address": { "@type": "PostalAddress", "addressCountry": "NP" },
+        "knowsAbout": [
+          "Distributed systems",
+          "Event-driven architecture",
+          "AI agents",
+          "Node.js",
+          "TypeScript",
+          "Temporal",
+          "PostgreSQL",
+          "Kubernetes"
+        ],
         "email": "mailto:pratikneupane@proton.me",
         "sameAs": [
           "https://github.com/l3-h6",
@@ -50,27 +63,36 @@
     <meta property="og:title" content="Pratik Neupane - Senior Software Engineer" />
     <meta
       property="og:description"
-      content="Senior Software Engineer building event-driven backend systems, durable workflows and production-ready AI agents with Node.js, TypeScript, Temporal, PostgreSQL and Kubernetes."
+      content="Senior Software Engineer building event-driven backends, durable workflows and production-ready AI agents with Node.js, TypeScript, Temporal and PostgreSQL."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pratikneupane.dev/" />
     <meta property="og:site_name" content="Pratik Neupane" />
     <meta property="og:locale" content="en_US" />
+    <!-- Raise ?v= when the image changes: LinkedIn, X and others cache it by address -->
     <!-- JPEG, not WebP: LinkedIn and some chat apps don't render WebP previews -->
-    <meta property="og:image" content="https://pratikneupane.dev/meta/og-image.jpg" />
+    <meta property="og:image" content="https://pratikneupane.dev/meta/og-image.jpg?v=2" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Pratik Neupane, Software Engineer, coding at a desk in a 3D room" />
+    <meta
+      property="og:image:alt"
+      content="Pratik Neupane, Senior Software Engineer: a 3D avatar coding at a desk under a system design whiteboard"
+    />
 
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@pratiik17" />
+    <meta name="twitter:creator" content="@pratiik17" />
     <meta name="twitter:title" content="Pratik Neupane - Senior Software Engineer" />
     <meta
       name="twitter:description"
-      content="Senior Software Engineer building event-driven backend systems, durable workflows and production-ready AI agents with Node.js, TypeScript, Temporal, PostgreSQL and Kubernetes."
+      content="Senior Software Engineer building event-driven backends, durable workflows and production-ready AI agents with Node.js, TypeScript, Temporal and PostgreSQL."
     />
-    <meta name="twitter:image" content="https://pratikneupane.dev/meta/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Pratik Neupane, Software Engineer, coding at a desk in a 3D room" />
+    <meta name="twitter:image" content="https://pratikneupane.dev/meta/og-image.jpg?v=2" />
+    <meta
+      name="twitter:image:alt"
+      content="Pratik Neupane, Senior Software Engineer: a 3D avatar coding at a desk under a system design whiteboard"
+    />
 
     <link rel="preload" href="/fonts/urbanist-400.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href="/fonts/urbanist-700.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
@@ -80,9 +102,21 @@
 
     <link rel="icon" type="image/png" href="/meta/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/meta/favicon.svg" />
+    <link rel="apple-touch-icon" href="/meta/apple-touch-icon.png" />
     <link rel="shortcut icon" href="/meta/favicon.ico" />
 
     <meta name="theme-color" content="#cfd7e0" />
+    <!-- Without JavaScript the preloader would never leave -->
+    <noscript
+      ><style>
+        .preloader {
+          display: none !important;
+        }
+        body {
+          position: static !important;
+        }
+      </style></noscript
+    >
   </head>
   <body class="is-loading">
     <noscript

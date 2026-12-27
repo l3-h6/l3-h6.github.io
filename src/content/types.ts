@@ -10,6 +10,8 @@ export interface ProjectContent {
   theme: "light" | "dark";
   tags: TagVariant[];
   description?: string;
+  // English only: what search results and link previews show, about 155 characters
+  seoDescription?: string;
   videoBorder?: boolean;
   live?: string;
   source?: string;

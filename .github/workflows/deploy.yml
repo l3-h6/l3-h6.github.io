@@ -45,10 +45,6 @@ jobs:
       - name: Build
         run: pnpm build
 
-      # GitHub Pages has no SPA rewrites; serving index.html as 404 makes deep links like /projects/x load
-      - name: SPA fallback
-        run: cp dist/index.html dist/404.html
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

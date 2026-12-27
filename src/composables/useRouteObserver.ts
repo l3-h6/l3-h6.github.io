@@ -1,5 +1,6 @@
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { isTransitioning } from "./useProjectTransition";
+import { projectIds } from "../content/projects";
 
 // -----------------------------------------------------------------------------
 // GLOBAL REACTIVE PATH
@@ -12,12 +13,13 @@ export const path = ref(typeof window !== "undefined" ? window.location.pathname
 // -----------------------------------------------------------------------------
 
 export const isProjectRoute = (path: string) => {
-  return path.match(/^\/project\/([^/]+)$/);
+  return path.match(/^\/project\/([^/]+)\/?$/);
 };
 
 export const projectId = computed(() => {
   const match = isProjectRoute(path.value);
-  return match ? match[1] : null;
+  // Unknown or removed projects fall back to the home page
+  return match?.[1] && projectIds.includes(match[1]) ? match[1] : null;
 });
 
 export const projectVisible = computed(() => {

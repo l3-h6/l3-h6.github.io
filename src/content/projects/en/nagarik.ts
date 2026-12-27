@@ -6,6 +6,8 @@ export default {
   tags: ["node", "mongodb", "postgresql"],
   live: "https://nagariksolution.com",
   description: "Software Engineer · Nov 2023 – Nov 2024",
+  seoDescription:
+    "Pratik Neupane led a backend team at Nagarik Solutions, building Node.js and MongoDB health-reporting APIs for 200+ health posts across Nepal.",
   components: [
     {
       type: "list",

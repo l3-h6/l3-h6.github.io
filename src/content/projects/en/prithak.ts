@@ -7,6 +7,8 @@ export default {
   live: "https://prithakcreation.com",
   description:
     "Joint venture with Smaitic Labs · Dec 2024 – Present<br/><br/>Senior Software Engineer (SDE3) · Dec 2026 – Present<br/>Software Engineer II (SDE2) · Apr 2026 – Nov 2026<br/>Software Engineer I (SDE1) · Dec 2024 – Mar 2026",
+  seoDescription:
+    "Pratik Neupane leads order-fulfilment architecture at Prithak Creation: Temporal orchestration, PostgreSQL and AI returns for a 17,000+ practice marketplace.",
   components: [
     {
       type: "list",
