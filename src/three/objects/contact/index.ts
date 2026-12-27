@@ -5,6 +5,7 @@ import { sceneWeights } from "../../../animations/scenes";
 import { scene } from "../../core/scene";
 import { getContactMaterial } from "../../common/materials";
 import { shadow } from "./shadow";
+import { createServerRacks } from "./server-racks";
 
 import type { Object3D } from "three";
 
@@ -36,6 +37,8 @@ const initObjects = () => {
 
     group.add(object);
   });
+
+  group.add(createServerRacks());
 
   scene.instance.add(group);
 };
