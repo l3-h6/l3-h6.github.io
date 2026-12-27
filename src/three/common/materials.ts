@@ -1,10 +1,10 @@
-import { MeshBasicMaterial, ShaderMaterial } from "three";
+import { MeshBasicMaterial, MeshMatcapMaterial, ShaderMaterial, SRGBColorSpace } from "three";
 import { contactTint, roomTint } from "./colors";
 import { resources } from "../../utils/resources";
 import shadowVertexShader from "../shaders/shadow-catcher/vertex.glsl";
 import shadowFragmentShader from "../shaders/shadow-catcher/fragment.glsl";
 
-import type { Material } from "three";
+import type { Material, Texture } from "three";
 
 let roomMaterial: Material | null = null;
 let contactMaterial: Material | null = null;
@@ -28,6 +28,14 @@ export const getContactMaterial = (): Material => {
   contactMaterial = new MeshBasicMaterial({ map: texture, color: contactTint });
 
   return contactMaterial;
+};
+
+export const createMatcapMaterial = (name: string, color = 0xffffff): MeshMatcapMaterial => {
+  // Matcaps are tagged linear for the avatar shaders; MeshMatcapMaterial needs them as sRGB.
+  const matcap: Texture = resources.items[name].clone();
+  matcap.colorSpace = SRGBColorSpace;
+  matcap.needsUpdate = true;
+  return new MeshMatcapMaterial({ matcap, color });
 };
 
 export const getShadowMaterial = (): ShaderMaterial => {

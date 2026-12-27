@@ -5,13 +5,16 @@ import {
   Group,
   Mesh,
   MeshBasicMaterial,
-  MeshMatcapMaterial,
   PlaneGeometry,
+  ShaderMaterial,
   Shape,
-  SRGBColorSpace,
+  TorusGeometry,
 } from "three";
 import { resources } from "../../../utils/resources";
+import { createMatcapMaterial } from "../../common/materials";
 import { room } from ".";
+import glowVertexShader from "../../shaders/rgb-glow/vertex.glsl";
+import glowFragmentShader from "../../shaders/rgb-glow/fragment.glsl";
 
 import type { BufferGeometry, Material, Object3D, Texture } from "three";
 
@@ -29,19 +32,16 @@ const track = <T extends { dispose: () => void }>(item: T): T => {
   return item;
 };
 
-const matcap = (name: string, color = 0xffffff): Material => {
-  // Matcaps are tagged linear for the avatar shaders; MeshMatcapMaterial needs them as sRGB.
-  const texture: Texture = track(resources.items[name].clone());
-  texture.colorSpace = SRGBColorSpace;
-  texture.needsUpdate = true;
-  return track(new MeshMatcapMaterial({ matcap: texture, color }));
+const matcap = (name: string, color?: number): Material => {
+  const material = track(createMatcapMaterial(name, color));
+  track(material.matcap!);
+  return material;
 };
 
-const addPoster = (texture: string, z: number, y: number, height: number) => {
+const addPoster = (texture: string, z: number, y: number, height: number, width = height * (512 / 704), x = WALL_X) => {
   const map: Texture = resources.items[texture];
-  const width = height * (512 / 704);
   const mesh = new Mesh(track(new PlaneGeometry(width, height)), track(new MeshBasicMaterial({ map })));
-  mesh.position.set(WALL_X, y, z);
+  mesh.position.set(x, y, z);
   mesh.rotation.y = Math.PI / 2;
   addToRoom(mesh);
 };
@@ -103,10 +103,98 @@ const createGuitar = () => {
   return guitar;
 };
 
+// Two copies of the book on the shelf. The texture holds the cover (left 390px) and the spine (right 122px).
+const addBooks = () => {
+  const map: Texture = resources.items["book-ddia-texture"];
+  const print = track(new MeshBasicMaterial({ map }));
+  const pages = matcap("matcap-white", 0xf3ead8);
+  const addBook = (depth: number, width: number, z: number, x: number, u0: number, u1: number) => {
+    const geometry = track(new BoxGeometry(depth, 0.84, width));
+    const uv = geometry.getAttribute("uv");
+    for (let i = 0; i < 4; i++) uv.setX(i, u0 + uv.getX(i) * (u1 - u0)); // first 4 vertices = the +x face
+    const book = new Mesh(geometry, [print, pages, pages, pages, pages, pages]);
+    book.position.set(x, 4.46, z);
+    addToRoom(book);
+  };
+  addBook(0.2, 0.64, 3.76, -2.02, 0, 390 / 512); // cover facing the room
+  addBook(0.64, 0.2, 4.21, -2.24, 390 / 512, 1); // spine facing the room
+};
+
+const NEON = [0x2dd4bf, 0x22d3ee, 0x38a3f5];
+
+const addPcTower = () => {
+  const shell = matcap("matcap-black");
+  const glass = track(new MeshBasicMaterial({ color: 0x15172a }));
+  const tower = new Group();
+  const add = (geometry: BufferGeometry, material: Material, x: number, y: number) => {
+    const mesh = new Mesh(track(geometry), material);
+    mesh.position.set(x, y, 0);
+    tower.add(mesh);
+    return mesh;
+  };
+  add(new BoxGeometry(0.95, 1.14, 0.56), shell, 0, 0.57);
+  add(new BoxGeometry(0.02, 1.04, 0.46), glass, 0.475, 0.57);
+  NEON.forEach((color, i) => {
+    const light = track(new MeshBasicMaterial({ color }));
+    const y = 0.9 - i * 0.33;
+    add(new TorusGeometry(0.125, 0.02, 8, 32), light, 0.49, y).rotation.y = Math.PI / 2;
+    for (let blade = 0; blade < 3; blade++) {
+      add(new BoxGeometry(0.01, 0.2, 0.025), light, 0.488, y).rotation.x = (blade * Math.PI) / 3;
+    }
+  });
+  tower.position.set(-1.05, 0, -1.1); // on the floor under the right side of the desk
+  addToRoom(tower);
+};
+
+const addHeadset = () => {
+  const black = matcap("matcap-black");
+  const headset = new Group();
+  headset.add(new Mesh(track(new TorusGeometry(0.2, 0.028, 10, 32, Math.PI)), black));
+  const cup = track(new CylinderGeometry(0.105, 0.105, 0.08, 24));
+  const ring = track(new TorusGeometry(0.075, 0.014, 8, 24));
+  const light = track(new MeshBasicMaterial({ color: NEON[0] }));
+  for (const side of [-1, 1]) {
+    const ear = new Mesh(cup, black);
+    ear.position.set(side * 0.2, -0.04, 0);
+    ear.rotation.z = Math.PI / 2;
+    const glow = new Mesh(ring, light);
+    glow.position.set(side * 0.243, -0.04, 0);
+    glow.rotation.y = Math.PI / 2;
+    headset.add(ear, glow);
+  }
+  headset.position.set(0.6, 1.655, 1.95); // front left of the desk, clear of the penguin
+  headset.rotation.y = 2.1;
+  addToRoom(headset);
+};
+
+const addWallGlow = () => {
+  const material = track(
+    new ShaderMaterial({
+      vertexShader: glowVertexShader,
+      fragmentShader: glowFragmentShader,
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  const glow = new Mesh(track(new PlaneGeometry(7, 3.4)), material);
+  glow.position.set(WALL_X - 0.02, 2.5, 0.6);
+  glow.rotation.y = Math.PI / 2;
+  addToRoom(glow);
+};
+
 const init = () => {
   // Side by side on the open wall left of the shelf.
   addPoster("poster-zeppelin-texture", 5.6, 3.7, 2.0);
   addPoster("poster-gnr-texture", 7.25, 3.7, 2.0);
+
+  // Inside the baked whiteboard and picture frames.
+  addPoster("whiteboard-texture", 0.345, 4.479, 1.84, 3.16, -2.6);
+  addPoster("chelsea-crest-texture", -2.89, 3.265, 1.02, 1.18, -2.6);
+
+  addBooks();
+  addPcTower();
+  addHeadset();
+  addWallGlow();
 
   // Standing on the rug, leaning back against the left end of the desk, front facing the room.
   const guitar = createGuitar();
