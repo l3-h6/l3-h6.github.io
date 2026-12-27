@@ -18,7 +18,7 @@ import glowFragmentShader from "../../shaders/rgb-glow/fragment.glsl";
 
 import type { BufferGeometry, Material, Object3D, Texture } from "three";
 
-// The back wall is the plane x ≈ -2.69 (where the baked frame/blackboard hang); posters face +x.
+// The back wall is the plane x ≈ -2.69 (where the baked frame/blackboard hang); pictures face +x.
 const WALL_X = -2.66;
 
 const disposables: { dispose: () => void }[] = [];
@@ -38,10 +38,10 @@ const matcap = (name: string, color?: number): Material => {
   return material;
 };
 
-const addPoster = (texture: string, z: number, y: number, height: number, width = height * (512 / 704), x = WALL_X) => {
+const addPicture = (texture: string, z: number, y: number, height: number, width: number) => {
   const map: Texture = resources.items[texture];
   const mesh = new Mesh(track(new PlaneGeometry(width, height)), track(new MeshBasicMaterial({ map })));
-  mesh.position.set(x, y, z);
+  mesh.position.set(WALL_X + 0.06, y, z); // just in front of the baked frames
   mesh.rotation.y = Math.PI / 2;
   addToRoom(mesh);
 };
@@ -183,13 +183,9 @@ const addWallGlow = () => {
 };
 
 const init = () => {
-  // Side by side on the open wall left of the shelf.
-  addPoster("poster-zeppelin-texture", 5.6, 3.7, 2.0);
-  addPoster("poster-gnr-texture", 7.25, 3.7, 2.0);
-
   // Inside the baked whiteboard and picture frames.
-  addPoster("whiteboard-texture", 0.345, 4.479, 1.84, 3.16, -2.6);
-  addPoster("chelsea-crest-texture", -2.89, 3.265, 1.02, 1.18, -2.6);
+  addPicture("whiteboard-texture", 0.345, 4.479, 1.84, 3.16);
+  addPicture("chelsea-crest-texture", -2.89, 3.265, 1.02, 1.18);
 
   addBooks();
   addPcTower();

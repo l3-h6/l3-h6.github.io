@@ -4,7 +4,7 @@ One avatar moves through three scenes as the visitor scrolls.
 
 ## Sub-features
 
-- `scene-hero`: avatar typing at the desk, with whiteboard, books, crest and posters.
+- `scene-hero`: avatar typing at the desk, with whiteboard, books and crest.
 - `scene-about`: avatar turning into a hologram on a pedestal.
 - `scene-contact`: avatar awake with arms crossed beside the server racks.
 
